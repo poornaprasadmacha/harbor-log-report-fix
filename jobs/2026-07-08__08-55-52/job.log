@@ -1,0 +1,37 @@
+Trial log-report__sxSMuzn failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__sxsmuzn__env --project-directory /home/poornaprasad/dynamo-task/log-report/environment -f /tmp/tmpl4387875/log-report__sxSMuzn__env-docker-compose-resources.json -f /home/poornaprasad/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpnmt4qv24/docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__sxsmuzn__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 584B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 246B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261
+#3 ERROR: docker.io/library/python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261: not found
+------
+ > [internal] load metadata for docker.io/library/python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261:
+------
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261
+
+   2 |     
+
+   3 |     WORKDIR /app
+
+--------------------
+
+failed to solve: python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261: failed to resolve source metadata for docker.io/library/python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261: docker.io/library/python:3.9-slim@sha256:1a84f3dfcf11cd095033c46eecf73449c4fce4c4bd0bf0f78508f7fbdf979261: not found
+
+. Stderr: None. 
+Collecting main service artifacts
+Not retrying trial because the maximum number of retries has been reached

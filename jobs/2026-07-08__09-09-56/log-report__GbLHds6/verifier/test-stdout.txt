@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py FF                                              [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_report_exists ______________________________
+
+    def test_report_exists():
+>       assert Path("/app/out.json").exists(), "no out.json found"
+E       AssertionError: no out.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/out.json').exists
+E        +      where PosixPath('/app/out.json') = Path('/app/out.json')
+
+/tests/test_outputs.py:4: AssertionError
+_____________________________ test_report_nonempty _____________________________
+
+    def test_report_nonempty():
+>       assert Path("/app/out.json").stat().st_size > 0, "out.json is empty"
+
+/tests/test_outputs.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/app/out.json')
+
+    def stat(self):
+        """
+        Return the result of the stat() system call on this path, like
+        os.stat() does.
+        """
+>       return self._accessor.stat(self)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/out.json'
+
+/usr/local/lib/python3.9/pathlib.py:1160: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists - AssertionError: no out....
+FAILED ../tests/test_outputs.py::test_report_nonempty - FileNotFoundError: [E...
+============================== 2 failed in 0.11s ===============================

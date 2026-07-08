@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py .F                                              [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_report_contents _____________________________
+
+    def test_report_contents():
+        # Load the agent's generated report
+        with open("/app/out.json") as f:
+            data = json.load(f)
+    
+        # Calculate the actual truth from the log file
+        with open("/app/access.log") as f:
+            expected_total = sum(1 for line in f if line.strip())
+    
+        # Verify the agent's data matches the truth
+>       assert data.get("total_requests") == expected_total, "total_requests count is incorrect"
+E       AssertionError: total_requests count is incorrect
+E       assert 1005 == 6
+E        +  where 1005 = <built-in method get of dict object at 0x701e9ef4cc00>('total_requests')
+E        +    where <built-in method get of dict object at 0x701e9ef4cc00> = {'top_path': '/index.html', 'total_requests': 1005, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:17: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+FAILED ../tests/test_outputs.py::test_report_contents - AssertionError: total...
+========================= 1 failed, 1 passed in 0.08s ==========================
